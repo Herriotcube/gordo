@@ -34,7 +34,10 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 
 .bring { padding: 1.75rem 1.5rem; background: var(--ivory); color: var(--navy); }
 .bring h2 { font-size: 1.5rem; }
-.bring ul { display: grid; gap: 1.25rem; margin-top: 1.25rem; list-style: none; }
+.bring ol { display: grid; gap: 1.25rem; margin-top: 1.25rem; list-style: none; }
+.bring ol { counter-reset: bring; }
+.bring li { position: relative; padding-left: 2.5rem; counter-increment: bring; }
+.bring li::before { content: counter(bring); position: absolute; left: 0; top: -.2rem; font: 400 2rem/1 var(--display); -webkit-text-stroke: .035em currentColor; }
 .bring strong { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 
 .plan { padding: 3.25rem 0 1rem; }
@@ -79,7 +82,9 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 @media (min-width: 40rem) {
   .hero { padding-top: 4.5rem; }
   .bring { padding: 2.25rem 2.5rem; }
-  .bring ul { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .bring ol { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .bring li { padding-left: 0; }
+  .bring li::before { display: block; position: static; margin-bottom: .6rem; font-size: 2.5rem; }
   .plan li { grid-template-columns: 6.5rem 1fr; gap: 3rem; }
   .plan li::before { left: 8rem; }
   .plan time { font-size: 2.25rem; }
