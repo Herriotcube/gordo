@@ -25,10 +25,10 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .hero p { margin-top: .75rem; color: var(--mist); text-wrap: balance; }
 
 .countdown { margin: 1.5rem 0 1.75rem; }
-.countdown .units { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 25rem); margin-inline: auto; }
+.countdown .units { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 36rem); margin-inline: auto; }
 .countdown .unit + .unit { border-left: 1px solid var(--line); }
-.countdown b { display: block; font: 400 clamp(2.25rem, 10vw, 3rem)/1.1 var(--display); }
-.countdown i { font-style: normal; font-size: .9375rem; color: var(--mist); }
+.countdown b { display: block; font: 400 clamp(2.6rem, 14vw, 5rem)/1.1 var(--display); -webkit-text-stroke: .035em currentColor; }
+.countdown i { font-style: normal; font-size: clamp(.9375rem, 4vw, 1.125rem); font-weight: 600; color: var(--ivory); }
 .hero .countdown p { margin-top: .75rem; color: var(--ivory); }
 .hero .countdown .now { font: 400 1.75rem/1.2 var(--display); }
 
@@ -49,6 +49,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan p strong { color: var(--ivory); }
 .logo { display: block; width: 8.2rem; margin: 1rem 0; overflow: hidden; }
 .logo img { display: block; width: 14.5rem; max-width: none; height: auto; margin: -1.4rem 0 -2.2rem -3.2rem; }
+.sarnies { display: block; width: 8.2rem; height: auto; margin: 1rem 0; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
