@@ -1,0 +1,57 @@
+@font-face { font-family: "Marcellus"; src: url("assets/marcellus.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("assets/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --navy: #16203a;
+  --ivory: #ede4d1;
+  --mist: #b9bccb;
+  --line: #46506c;
+  --display: "Marcellus", Georgia, serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+*, *::before { box-sizing: border-box; }
+body { margin: 0; background: var(--navy); color: var(--ivory); font: 400 1.0625rem/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+h1, h2, h3, time { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
+
+.hero, main, footer { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
+
+.hero { padding: 3rem 0 2.75rem; text-align: center; }
+.crest { display: block; width: min(68vw, 19rem); height: auto; margin: 0 auto 2.5rem; }
+.hero h1 { font-size: clamp(2rem, 8vw, 3.25rem); }
+.hero p { margin-top: .75rem; color: var(--mist); text-wrap: balance; }
+
+.bring { padding: 1.75rem 1.5rem; background: var(--ivory); color: var(--navy); }
+.bring h2 { font-size: 1.5rem; }
+.bring ul { display: grid; gap: 1.25rem; margin-top: 1.25rem; list-style: none; }
+.bring strong { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+
+.plan { padding: 3.25rem 0 1rem; }
+.plan h2, footer h2 { font-size: 1.875rem; }
+.plan ol { margin-top: 1.75rem; list-style: none; }
+.plan li { position: relative; display: grid; grid-template-columns: 5rem 1fr; gap: 1.75rem; padding-bottom: 2.5rem; }
+.plan li::before { content: ""; position: absolute; left: 5.95rem; top: .6rem; bottom: -.6rem; width: 1px; background: var(--line); }
+.plan li:last-child::before { display: none; }
+.plan time { font-size: 1.75rem; }
+.plan h3 { font-size: 1.5rem; padding-top: .15rem; }
+.plan p, .plan address { margin-top: .5rem; color: var(--mist); font-style: normal; }
+.plan p strong { color: var(--ivory); }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.map:hover { text-decoration-thickness: 2px; }
+
+footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
+footer p { margin-top: .75rem; color: var(--mist); }
+
+@media (min-width: 40rem) {
+  .hero { padding-top: 4.5rem; }
+  .bring { padding: 2.25rem 2.5rem; }
+  .bring ul { grid-template-columns: 2fr 3fr; gap: 2rem; }
+  .plan li { grid-template-columns: 6.5rem 1fr; gap: 3rem; }
+  .plan li::before { left: 8rem; }
+  .plan time { font-size: 2.25rem; }
+  .plan h3 { font-size: 1.75rem; }
+}
