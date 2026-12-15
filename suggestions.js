@@ -12,6 +12,7 @@
   var box = document.getElementById("suggestions");
   var button = form.querySelector("button");
   var names = Array.prototype.map.call(form.elements.who.options, function (o) { return o.value; }).filter(Boolean);
+  names.push("Gary"); // his name in the form before it became "Gary / Buzz"
 
   function clean(text) { return String(text == null ? "" : text).replace(/​/g, "").trim(); }
 
