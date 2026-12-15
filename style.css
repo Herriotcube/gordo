@@ -39,6 +39,8 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan h3 { font-size: 1.5rem; padding-top: .15rem; }
 .plan p, .plan address { margin-top: .5rem; color: var(--mist); font-style: normal; }
 .plan p strong { color: var(--ivory); }
+.logo { display: block; width: fit-content; margin: .9rem 0 1rem; padding: .9rem 1.1rem; background: var(--ivory); }
+.logo img { display: block; width: 7.5rem; height: auto; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
