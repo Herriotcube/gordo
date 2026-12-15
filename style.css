@@ -82,15 +82,18 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
 .after #suggest-status { flex: 1 1 12rem; margin: 0; color: var(--ivory); }
 .after #suggest-status.error { color: #ff9d9d; font-weight: 600; }
-#suggestions { margin-top: 2rem; color: var(--mist); overflow-wrap: anywhere; }
-#suggestions table { width: 100%; border-collapse: collapse; color: var(--ivory); }
-#suggestions caption { padding-bottom: .6rem; text-align: left; color: var(--mist); }
+#suggestions { --line: #c4b998; margin-top: 2rem; padding: 1.5rem; background: var(--ivory); color: var(--navy); overflow-wrap: anywhere; }
+#suggestions p { margin: 0; color: inherit; }
+#suggestions table { width: 100%; border-collapse: collapse; color: var(--navy); }
+#suggestions caption { padding-bottom: .9rem; text-align: left; font: 400 1.5rem/1.2 var(--display); }
 #suggestions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#suggestions tbody, #suggestions tr, #suggestions td { display: block; }
+#suggestions table, #suggestions caption, #suggestions tbody, #suggestions tr, #suggestions td { display: block; }
 #suggestions tr { padding: 1rem 0; border-top: 1px solid var(--line); }
-#suggestions td { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem; padding: .2rem 0; white-space: pre-line; }
-#suggestions td::before { content: attr(data-label); color: var(--mist); font-weight: 400; }
+#suggestions td { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .75rem; padding: .2rem 0; white-space: pre-line; }
+#suggestions td::before { content: attr(data-label); color: #4a5370; font-weight: 400; }
 #suggestions td.blank { display: none; }
+#suggestions tr:last-child td { border-bottom: 0; }
+#suggestions a:focus-visible { outline-color: var(--navy); }
 #suggestions td a { font-weight: 600; text-underline-offset: .2em; }
 #suggestions td:nth-child(2) { font-weight: 700; }
 
@@ -122,14 +125,6 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
   .stag img { width: 8rem; }
   #suggest { grid-template-columns: 1fr 1fr; }
   #suggest .full { grid-column: 1 / -1; }
-  #suggestions thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
-  #suggestions tbody { display: table-row-group; }
-  #suggestions tr { display: table-row; }
-  #suggestions th, #suggestions td, #suggestions td.blank { display: table-cell; padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 1rem; }
-  #suggestions th { color: var(--mist); font-weight: 400; }
-  #suggestions td::before { content: none; }
-  #suggestions td:first-child { min-width: 5rem; overflow-wrap: break-word; }
-  #suggestions td:last-child { width: 27%; padding-right: 0; }
   .crew ul { grid-template-columns: repeat(3, 1fr); }
   .hero { padding-top: 4.5rem; }
   .bring { padding: 2.25rem 2.5rem; }
@@ -140,4 +135,22 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
   .plan li::before { left: 8rem; }
   .plan time { font-size: 2.25rem; }
   .plan h3 { font-size: 1.75rem; }
+}
+
+@media (min-width: 62rem) {
+  #suggestions table { display: table; }
+  #suggestions caption { display: table-caption; }
+  #suggestions thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  #suggestions tbody { display: table-row-group; }
+  #suggestions tr { display: table-row; }
+  #suggestions th, #suggestions td, #suggestions td.blank { display: table-cell; padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 1rem; }
+  #suggestions th { color: #4a5370; font-weight: 600; }
+  #suggestions td::before { content: none; }
+  #suggestions td:first-child { min-width: 5rem; overflow-wrap: break-word; }
+  #suggestions td:last-child { width: 32%; padding-right: 0; }
+  #suggestions tr { border-top: 0; }
+  #suggestions tbody tr:last-child td { padding-bottom: 0; border-bottom: 0; }
+  #suggestions { padding: 2rem 2.5rem; }
+  #suggestions td a.short { white-space: nowrap; }
+  #suggestions { margin-inline: -8.5rem; }
 }

@@ -86,6 +86,7 @@
         if (!item[key]) cell.className = "blank";
         if (url) {
           var link = el("a", "", url.hostname.replace(/^www\./, ""));
+          if (link.textContent.length <= 22) link.className = "short";
           link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer nofollow";
           cell.appendChild(link);
         } else { cell.textContent = item[key] || "–"; }
