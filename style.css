@@ -105,6 +105,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .costs table { width: 100%; margin-top: 1.75rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .costs caption { padding-bottom: .5rem; text-align: left; color: var(--mist); }
 .costs th, .costs td { padding: .55rem 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+.costs .note { margin-top: 1rem; color: var(--mist); }
 .costs th:first-child { text-align: left; }
 .costs thead th { color: var(--mist); }
 .costs tfoot th, .costs tfoot td { border-top: 1px solid var(--ivory); border-bottom: 0; font-weight: 700; }
