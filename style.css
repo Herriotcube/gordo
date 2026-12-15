@@ -48,6 +48,9 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan li:last-child::before { display: none; }
 .plan time { font-size: 1.75rem; }
 .plan .urgent { grid-column: 1 / -1; margin-bottom: -1rem; color: #ff4040; font-size: clamp(4rem, 19vw, 6rem); line-height: 1; -webkit-text-stroke: .045em currentColor; }
+@keyframes flash { 0%, 55% { opacity: 1; } 56%, 99% { opacity: .12; } }
+.plan .urgent { animation: flash 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .plan .urgent { animation: none; } }
 .plan .urgent + div { grid-column: 2; }
 .plan li:first-child::before { top: calc(clamp(4rem, 19vw, 6rem) + 1.2rem); }
 .plan h3 { font-size: 1.5rem; padding-top: .15rem; }
@@ -59,6 +62,31 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
+
+.after h3 { margin-top: 2.5rem; font-size: 1.5rem; }
+#suggest { display: grid; gap: 1.1rem; margin-top: 1.25rem; }
+#suggest label { display: block; margin-bottom: .35rem; font-weight: 600; }
+#suggest label span { color: var(--mist); font-weight: 400; }
+#suggest input, #suggest select, #suggest textarea { display: block; width: 100%; min-height: 3rem; padding: .65rem .8rem; border: 0; border-radius: 0; background: var(--ivory); color: var(--navy); font: 400 1.0625rem/1.5 var(--body); }
+#suggest textarea { resize: vertical; }
+#suggest input:focus-visible, #suggest select:focus-visible, #suggest textarea:focus-visible, #suggest button:focus-visible { outline: 3px solid #8fb4ff; outline-offset: 2px; }
+#suggest button { min-height: 3rem; padding: .65rem 1.5rem; border: 2px solid var(--ivory); background: none; color: var(--ivory); font: 700 1.0625rem/1.4 var(--body); cursor: pointer; }
+#suggest button:hover { background: var(--ivory); color: var(--navy); }
+#suggest button:disabled { opacity: .55; cursor: default; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+.after #suggest-status { flex: 1 1 12rem; margin: 0; color: var(--ivory); }
+.after #suggest-status.error { color: #ff9d9d; font-weight: 600; }
+#suggestions { margin-top: 2rem; color: var(--mist); overflow-wrap: anywhere; }
+#suggestions table { width: 100%; border-collapse: collapse; color: var(--ivory); }
+#suggestions caption { padding-bottom: .6rem; text-align: left; color: var(--mist); }
+#suggestions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#suggestions tbody, #suggestions tr, #suggestions td { display: block; }
+#suggestions tr { padding: 1rem 0; border-top: 1px solid var(--line); }
+#suggestions td { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem; padding: .2rem 0; white-space: pre-line; }
+#suggestions td::before { content: attr(data-label); color: var(--mist); font-weight: 400; }
+#suggestions td.blank { display: none; }
+#suggestions td a { font-weight: 600; text-underline-offset: .2em; }
+#suggestions td:nth-child(2) { font-weight: 700; }
 
 .costs { padding: 2.5rem 0; border-top: 1px solid var(--line); }
 .costs .pay { margin-top: .75rem; font-weight: 600; }
@@ -85,6 +113,16 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .after p { margin-top: .75rem; color: var(--mist); }
 
 @media (min-width: 40rem) {
+  #suggest { grid-template-columns: 1fr 1fr; }
+  #suggest .full { grid-column: 1 / -1; }
+  #suggestions thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  #suggestions tbody { display: table-row-group; }
+  #suggestions tr { display: table-row; }
+  #suggestions th, #suggestions td, #suggestions td.blank { display: table-cell; padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 1rem; }
+  #suggestions th { color: var(--mist); font-weight: 400; }
+  #suggestions td::before { content: none; }
+  #suggestions td:first-child { min-width: 6rem; overflow-wrap: break-word; }
+  #suggestions td:last-child { width: 34%; padding-right: 0; }
   .crew ul { grid-template-columns: repeat(3, 1fr); }
   .hero { padding-top: 4.5rem; }
   .bring { padding: 2.25rem 2.5rem; }

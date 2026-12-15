@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css?v=10e5e2eb">
+<link rel="stylesheet" href="style.css?v=34340df9">
 </head>
 <body>
 <header class="hero">
@@ -102,6 +102,47 @@
     <h2 id="after-title">After that, we’re in the hands of the locals</h2>
     <p>The intent is to drink and hopefully watch Gordon do amazing things.</p>
     <p>We have the minibus until&nbsp;17:30, so it can take us elsewhere as necessary.</p>
+
+    <h3 id="suggest-title">Where should we go next?</h3>
+    <form id="suggest" aria-labelledby="suggest-title" novalidate>
+      <div class="field">
+        <label for="s-who">Who’s suggesting it?</label>
+        <select id="s-who" name="who" required>
+          <option value="">Choose your name</option>
+          <option>Gordon</option>
+          <option>Troy</option>
+          <option>Gary</option>
+          <option>Chris</option>
+          <option>Norman</option>
+          <option>Matt</option>
+          <option>Stephen</option>
+          <option>Anthony</option>
+          <option>Herriot</option>
+          <option>Khun Sulith (aka ‘Henry’)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-place">Name of the place</label>
+        <input id="s-place" name="place" type="text" maxlength="100" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="s-address">Address <span>(optional)</span></label>
+        <input id="s-address" name="address" type="text" maxlength="250" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="s-website">Website <span>(optional)</span></label>
+        <input id="s-website" name="website" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="400" autocomplete="off">
+      </div>
+      <div class="field full">
+        <label for="s-comments">Comments</label>
+        <textarea id="s-comments" name="comments" rows="3" maxlength="600" required></textarea>
+      </div>
+      <div class="full send">
+        <button type="submit">Add suggestion</button>
+        <p id="suggest-status" role="status"></p>
+      </div>
+    </form>
+    <div id="suggestions">Loading suggestions…</div>
   </section>
 
   <section class="costs" id="costs" aria-labelledby="costs-title">
@@ -150,5 +191,6 @@
   </section>
 </main>
 <script src="countdown.js?v=1"></script>
+<script src="suggestions.js?v=cb2092b9"></script>
 </body>
 </html>
