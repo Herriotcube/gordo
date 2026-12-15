@@ -21,7 +21,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 
 .hero { padding: 3rem 0 2.75rem; text-align: center; }
 .crest { display: block; width: min(68vw, 19rem); height: auto; margin: 0 auto 2.5rem; }
-.hero h1 { font-size: clamp(2rem, 8vw, 3.25rem); }
+.hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
 .hero p { margin-top: .75rem; color: var(--mist); text-wrap: balance; }
 
 .bring { padding: 1.75rem 1.5rem; background: var(--ivory); color: var(--navy); }
