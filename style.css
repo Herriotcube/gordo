@@ -119,12 +119,10 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 
 .crew { padding: 3rem 0 2.75rem; }
 .ticker { width: 106vw; margin: clamp(1.25rem, 3.5vw, 4.5rem) calc(50% - 53vw) clamp(1.5rem, 4vw, 5rem); padding: clamp(.8rem, 1.5vw, 1.3rem) 0; overflow: hidden; background: #9b1b30; color: var(--ivory); transform: rotate(-3deg); font: 900 clamp(1.75rem, 4.4vw, 3.75rem)/1 "Unbounded", var(--body); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
-.track { display: flex; width: max-content; animation: ticker 20s linear infinite; }
-.track span { flex: none; }
-.track span::after { content: "•"; margin: 0 .4em; opacity: .55; }
-.ticker:hover .track { animation-play-state: paused; }
-@keyframes ticker { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .track { width: auto; animation: none; } .track span { flex: 1; padding: 0 2rem; font-size: 1.4rem; line-height: 1.25; text-align: center; white-space: normal; } .track span::after { content: none; } }
+.ticker { transition: background-color .35s; }
+.track span { display: block; padding: .6rem 2rem; font-size: 1.4rem; line-height: 1.25; text-align: center; white-space: normal; }
+.ticker.moving .track { position: relative; height: 1em; }
+.ticker.moving span { position: absolute; left: 0; top: 0; padding: 0; background: none !important; font-size: inherit; line-height: 1; white-space: nowrap; transform: translateX(110vw); }
 .crew h3 { margin-top: 1.5rem; color: var(--mist); font: 400 1.0625rem/1.55 var(--body); }
 .crew ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1rem; margin-top: .5rem; list-style: none; font: 400 1.375rem/1.3 var(--display); }
 .crew li { display: flex; align-items: center; gap: .65rem; }

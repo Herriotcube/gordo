@@ -1,22 +1,23 @@
 (function () {
-  // Repeats the ticker's words so that they scroll without a gap, at the same speed however long they are.
+  // Each line of the ticker crosses the screen once, then the band changes colour and the next line follows.
   var SPEED = window.innerWidth < 640 ? 190 : 300; // pixels a second: a bigger number is faster
-  var track = document.querySelector(".track");
-  if (!track) return;
-  var first = track.querySelector("span");
-  function fill() {
-    while (track.children.length > 1) track.lastElementChild.remove();
-    var width = first.offsetWidth;
-    if (!width || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var half = Math.ceil(window.innerWidth / width) + 1;
-    for (var i = 1; i < half * 2; i++) {
-      var copy = first.cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      track.appendChild(copy);
-    }
-    track.style.animationDuration = (width * half) / SPEED + "s";
+  var band = document.querySelector(".ticker");
+  if (!band || !band.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var lines = [].slice.call(band.querySelectorAll("span"));
+  var turn = 0, moving;
+  band.classList.add("moving");
+  function next() {
+    var line = lines[turn % lines.length];
+    turn++;
+    band.style.backgroundColor = line.style.backgroundColor;
+    var start = band.offsetWidth, end = -line.offsetWidth;
+    moving = line.animate(
+      [{ transform: "translateX(" + start + "px)" }, { transform: "translateX(" + end + "px)" }],
+      { duration: (start - end) / SPEED * 1000 }
+    );
+    moving.onfinish = next;
   }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fill);
-  var last = window.innerWidth;
-  window.addEventListener("resize", function () { if (window.innerWidth !== last) { last = window.innerWidth; fill(); } });
+  band.addEventListener("mouseenter", function () { if (moving) moving.pause(); });
+  band.addEventListener("mouseleave", function () { if (moving) moving.play(); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(next);
 })();
