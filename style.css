@@ -17,7 +17,7 @@ h1, h2, h3, time { font-family: var(--display); font-weight: 400; line-height: 1
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 
-.hero, main, footer { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
+.hero, main { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
 
 .hero { padding: 3rem 0 2.75rem; text-align: center; }
 .crest { display: block; width: min(68vw, 19rem); height: auto; margin: 0 auto 2.5rem; }
@@ -30,7 +30,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .bring strong { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 
 .plan { padding: 3.25rem 0 1rem; }
-.plan h2, footer h2 { font-size: 1.875rem; }
+.plan h2, .crew h2, .after h2 { font-size: 1.875rem; }
 .plan ol { margin-top: 1.75rem; list-style: none; }
 .plan li { position: relative; display: grid; grid-template-columns: 5rem 1fr; gap: 1.75rem; padding-bottom: 2.5rem; }
 .plan li::before { content: ""; position: absolute; left: 5.95rem; top: .6rem; bottom: -.6rem; width: 1px; background: var(--line); }
@@ -43,13 +43,18 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
 
-footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
-footer p { margin-top: .75rem; color: var(--mist); }
+.crew { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
+.crew h3 { margin-top: 1.5rem; color: var(--mist); font: 400 1.0625rem/1.55 var(--body); }
+.crew ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem 1rem; margin-top: .5rem; list-style: none; font: 400 1.375rem/1.3 var(--display); }
+.crew .wide { grid-column: 1 / -1; }
+
+.after { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.after p { margin-top: .75rem; color: var(--mist); }
 
 @media (min-width: 40rem) {
   .hero { padding-top: 4.5rem; }
   .bring { padding: 2.25rem 2.5rem; }
-  .bring ul { grid-template-columns: 2fr 3fr; gap: 2rem; }
+  .bring ul { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
   .plan li { grid-template-columns: 6.5rem 1fr; gap: 3rem; }
   .plan li::before { left: 8rem; }
   .plan time { font-size: 2.25rem; }
