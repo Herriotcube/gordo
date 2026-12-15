@@ -30,7 +30,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .bring strong { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 
 .plan { padding: 3.25rem 0 1rem; }
-.plan h2, .crew h2, .after h2 { font-size: 1.875rem; }
+.plan h2, .crew h2, .after h2, .costs h2 { font-size: 1.875rem; }
 .plan ol { margin-top: 1.75rem; list-style: none; }
 .plan li { position: relative; display: grid; grid-template-columns: 5rem 1fr; gap: 1.75rem; padding-bottom: 2.5rem; }
 .plan li::before { content: ""; position: absolute; left: 5.95rem; top: .6rem; bottom: -.6rem; width: 1px; background: var(--line); }
@@ -42,6 +42,17 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
+
+.costs { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.costs dl { display: grid; gap: 1rem; margin: 1.25rem 0 0; }
+.costs dt { font-weight: 700; }
+.costs dd { margin: 0; color: var(--mist); }
+.costs table { width: 100%; margin-top: 1.75rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.costs caption { padding-bottom: .5rem; text-align: left; color: var(--mist); }
+.costs th, .costs td { padding: .55rem 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+.costs th:first-child { text-align: left; }
+.costs thead th { color: var(--mist); }
+.costs td:last-child { font-weight: 700; }
 
 .crew { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
 .crew h3 { margin-top: 1.5rem; color: var(--mist); font: 400 1.0625rem/1.55 var(--body); }
