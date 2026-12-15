@@ -25,8 +25,29 @@
 
   function say(text, isError) { status.textContent = text; status.className = isError ? "error" : ""; }
 
-  // The sheet is loaded as a script because Google does not allow a plain request from other sites.
+  function toItems(reply) {
+    if (!reply || reply.status === "error" || !reply.table) throw new Error("sheet");
+    return reply.table.rows.map(function (row) {
+      var item = {};
+      COLUMNS.forEach(function (key, i) {
+        var cell = row.c[i];
+        item[key] = cell ? clean(key === "time" || cell.f == null ? cell.v : cell.f) : "";
+      });
+      return item;
+    }).filter(function (item) { return names.indexOf(item.who) > -1 && item.place && item.comments; });
+  }
+
+  // Try a plain request first, then fall back to loading the sheet as a script.
   function load() {
+    return fetch(SHEET + "?headers=1&_=" + Date.now(), { credentials: "omit" }).then(function (reply) {
+      if (!reply.ok) throw new Error("sheet");
+      return reply.text();
+    }).then(function (text) {
+      return toItems(JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)));
+    }).catch(loadAsScript);
+  }
+
+  function loadAsScript() {
     return new Promise(function (resolve, reject) {
       var name = "suggestions_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
       var script = document.createElement("script");
@@ -34,15 +55,7 @@
       function finish() { clearTimeout(timer); window[name] = function () {}; script.remove(); }
       window[name] = function (reply) {
         finish();
-        if (!reply || reply.status === "error" || !reply.table) return reject(new Error("sheet"));
-        resolve(reply.table.rows.map(function (row) {
-          var item = {};
-          COLUMNS.forEach(function (key, i) {
-            var cell = row.c[i];
-            item[key] = cell ? clean(key === "time" || cell.f == null ? cell.v : cell.f) : "";
-          });
-          return item;
-        }).filter(function (item) { return names.indexOf(item.who) > -1 && item.place && item.comments; }));
+        try { resolve(toItems(reply)); } catch (e) { reject(e); }
       };
       script.onerror = function () { finish(); reject(new Error("network")); };
       script.src = SHEET + "?headers=1&tqx=" + encodeURIComponent("responseHandler:" + name) + "&_=" + Date.now();

@@ -63,7 +63,9 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
 
-.after h3 { margin-top: 2.5rem; font-size: 1.5rem; }
+.after .next { margin-top: 2.5rem; font-size: 1.5rem; }
+.after .locals { font-size: 1.875rem; }
+.after .period { margin: 1rem 0 2.25rem; font-size: clamp(2rem, 8vw, 2.8rem); text-align: center; }
 #suggest { display: grid; gap: 1.1rem; margin-top: 1.25rem; }
 #suggest label { display: block; margin-bottom: .35rem; font-weight: 600; }
 #suggest label span { color: var(--mist); font-weight: 400; }
@@ -121,8 +123,8 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
   #suggestions th, #suggestions td, #suggestions td.blank { display: table-cell; padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 1rem; }
   #suggestions th { color: var(--mist); font-weight: 400; }
   #suggestions td::before { content: none; }
-  #suggestions td:first-child { min-width: 6rem; overflow-wrap: break-word; }
-  #suggestions td:last-child { width: 34%; padding-right: 0; }
+  #suggestions td:first-child { min-width: 5rem; overflow-wrap: break-word; }
+  #suggestions td:last-child { width: 27%; padding-right: 0; }
   .crew ul { grid-template-columns: repeat(3, 1fr); }
   .hero { padding-top: 4.5rem; }
   .bring { padding: 2.25rem 2.5rem; }
