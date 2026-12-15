@@ -24,6 +24,14 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
 .hero p { margin-top: .75rem; color: var(--mist); text-wrap: balance; }
 
+.countdown { margin: 1.5rem 0 1.75rem; }
+.countdown .units { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 25rem); margin-inline: auto; }
+.countdown .unit + .unit { border-left: 1px solid var(--line); }
+.countdown b { display: block; font: 400 clamp(2.25rem, 10vw, 3rem)/1.1 var(--display); }
+.countdown i { font-style: normal; font-size: .9375rem; color: var(--mist); }
+.hero .countdown p { margin-top: .75rem; color: var(--ivory); }
+.hero .countdown .now { font: 400 1.75rem/1.2 var(--display); }
+
 .bring { padding: 1.75rem 1.5rem; background: var(--ivory); color: var(--navy); }
 .bring h2 { font-size: 1.5rem; }
 .bring ul { display: grid; gap: 1.25rem; margin-top: 1.25rem; list-style: none; }
@@ -39,8 +47,8 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan h3 { font-size: 1.5rem; padding-top: .15rem; }
 .plan p, .plan address { margin-top: .5rem; color: var(--mist); font-style: normal; }
 .plan p strong { color: var(--ivory); }
-.logo { display: block; width: fit-content; margin: .9rem 0 1rem; padding: .9rem 1.1rem; background: var(--ivory); }
-.logo img { display: block; width: 7.5rem; height: auto; }
+.logo { display: block; width: fit-content; margin: .9rem 0 1rem; background: var(--ivory); }
+.logo img { display: block; width: 11rem; height: auto; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
