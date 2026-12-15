@@ -73,7 +73,8 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .map:hover { text-decoration-thickness: 2px; }
 
 .after .next { margin-top: 2.5rem; font-size: 1.5rem; }
-.after .locals { font-size: 1.875rem; }
+.after .locals { font-size: 1.875rem; text-align: center; }
+.after .locals ~ p:not(#suggest-title ~ p) { text-align: center; text-wrap: balance; }
 .after .period { margin: 1rem 0 2.25rem; font-size: clamp(2rem, 8vw, 2.8rem); text-align: center; }
 #suggest { display: grid; gap: 1.1rem; margin-top: 1.25rem; }
 #suggest label { display: block; margin-bottom: .35rem; font-weight: 600; }
