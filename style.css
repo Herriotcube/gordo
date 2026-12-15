@@ -43,7 +43,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan { padding: 3.25rem 0 1rem; }
 .plan h2, .crew h2, .after h2, .costs h2 { font-size: 1.875rem; }
 .plan ol { margin-top: 1.75rem; list-style: none; }
-.plan li { position: relative; display: grid; grid-template-columns: 5rem 1fr; gap: 1.75rem; padding-bottom: 2.5rem; }
+.plan li { position: relative; display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.75rem; padding-bottom: 2.5rem; }
 .plan li::before { content: ""; position: absolute; left: 5.95rem; top: .6rem; bottom: -.6rem; width: 1px; background: var(--line); }
 .plan li:last-child::before { display: none; }
 .plan time { font-size: 1.75rem; }
@@ -59,6 +59,10 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .logo { display: block; width: 8.2rem; margin: 1rem 0; }
 .logo img { display: block; width: 100%; height: auto; }
 .sarnies { display: block; width: 8.2rem; height: auto; margin: 1rem 0; }
+.stag { display: flex; align-items: center; gap: clamp(.7rem, 4.5vw, 1.1rem); margin: 1rem 0; }
+@media (max-width: 22rem) { .stag img { width: 4.5rem !important; } }
+.stag img { flex: none; width: clamp(4.5rem, 27vw, 6.5rem); height: auto; aspect-ratio: 1; border: 2px solid var(--ivory); border-radius: 50%; object-fit: cover; }
+.plan .stag p { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .map { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .map:hover { text-decoration-thickness: 2px; }
@@ -115,6 +119,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .after p { margin-top: .75rem; color: var(--mist); }
 
 @media (min-width: 40rem) {
+  .stag img { width: 8rem; }
   #suggest { grid-template-columns: 1fr 1fr; }
   #suggest .full { grid-column: 1 / -1; }
   #suggestions thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
@@ -131,7 +136,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
   .bring ol { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
   .bring li { padding-left: 0; }
   .bring li::before { display: block; position: static; margin-bottom: .6rem; font-size: 2.5rem; }
-  .plan li { grid-template-columns: 6.5rem 1fr; gap: 3rem; }
+  .plan li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 3rem; }
   .plan li::before { left: 8rem; }
   .plan time { font-size: 2.25rem; }
   .plan h3 { font-size: 1.75rem; }
