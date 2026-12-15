@@ -50,7 +50,8 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan li { position: relative; display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.75rem; padding-bottom: 2.5rem; }
 .plan li::before { content: ""; position: absolute; left: 5.95rem; top: .6rem; bottom: -.6rem; width: 1px; background: var(--line); }
 .plan li:last-child::before { display: none; }
-.plan time { font-size: 1.75rem; }
+.plan time { font-size: 2.125rem; line-height: 1; }
+.plan time:not(.urgent) { font-family: var(--body); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .plan .urgent { grid-column: 1 / -1; margin-bottom: -1rem; color: #ff4040; font-size: clamp(4rem, 19vw, 6rem); line-height: 1; -webkit-text-stroke: .045em currentColor; }
 @keyframes flash { 0%, 55% { opacity: 1; } 56%, 99% { opacity: .12; } }
 .plan .urgent { animation: flash 1s linear infinite; }
@@ -146,7 +147,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
   .bring li::before { left: -.4rem; top: -.5rem; width: 2rem; height: 2rem; font-size: 1rem; }
   .plan li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 3rem; }
   .plan li::before { left: 8rem; }
-  .plan time { font-size: 2.25rem; }
+  .plan time { font-size: 2.75rem; }
   .plan h3 { font-size: 1.75rem; }
 }
 
