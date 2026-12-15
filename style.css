@@ -47,6 +47,9 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan li::before { content: ""; position: absolute; left: 5.95rem; top: .6rem; bottom: -.6rem; width: 1px; background: var(--line); }
 .plan li:last-child::before { display: none; }
 .plan time { font-size: 1.75rem; }
+.plan .urgent { grid-column: 1 / -1; margin-bottom: -1rem; color: #ff4040; font-size: clamp(4rem, 19vw, 6rem); line-height: 1; -webkit-text-stroke: .045em currentColor; }
+.plan .urgent + div { grid-column: 2; }
+.plan li:first-child::before { top: calc(clamp(4rem, 19vw, 6rem) + 1.2rem); }
 .plan h3 { font-size: 1.5rem; padding-top: .15rem; }
 .plan p, .plan address { margin-top: .5rem; color: var(--mist); font-style: normal; }
 .plan p strong { color: var(--ivory); }
