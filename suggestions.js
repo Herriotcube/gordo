@@ -78,7 +78,7 @@
     table.appendChild(el("caption", "", items.length === 1 ? "1 suggestion" : items.length + " suggestions"));
     SHOWN.forEach(function (column) { top.appendChild(el("th", "columnheader", column[1])); });
     head.appendChild(top);
-    items.slice().reverse().forEach(function (item) {
+    items.forEach(function (item) {
       var row = el("tr", "row");
       SHOWN.forEach(function (column) {
         var key = column[0], cell = el("td", "cell"), url = key === "website" && toUrl(item.website);
