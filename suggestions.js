@@ -12,6 +12,7 @@
   var box = document.getElementById("suggestions");
   var button = form.querySelector("button");
   var names = Array.prototype.map.call(form.elements.who.options, function (o) { return o.value; }).filter(Boolean);
+  var timings = Array.prototype.map.call(form.elements.timing.options, function (o) { return o.value; }).filter(Boolean);
   names.push("Gary", "Gary / Buzz"); // earlier versions of "Gary (Buzz)" in the form
 
   function clean(text) { return String(text == null ? "" : text).replace(/​/g, "").trim(); }
@@ -71,6 +72,14 @@
     return node;
   }
 
+  // Grouped by timing, in the order of the form's menu, then by when each was submitted. No timing goes last.
+  function byTiming(items) {
+    function rank(item) { var i = timings.indexOf(item.timing); return i < 0 ? timings.length : i; }
+    return items.map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
+      return rank(a.item) - rank(b.item) || a.i - b.i;
+    }).map(function (entry) { return entry.item; });
+  }
+
   function render(items) {
     box.textContent = "";
     if (!items.length) { box.appendChild(el("p", "", "No suggestions yet. Be the first.")); return; }
@@ -79,7 +88,7 @@
     table.appendChild(el("caption", "", items.length + (items.length === 1 ? " suggestion" : " suggestions") + " so far...!"));
     SHOWN.forEach(function (column) { top.appendChild(el("th", "columnheader", column[1])); });
     head.appendChild(top);
-    items.forEach(function (item) {
+    byTiming(items).forEach(function (item) {
       var row = el("tr", "row");
       SHOWN.forEach(function (column) {
         var key = column[0], cell = el("td", "cell"), url = key === "website" && toUrl(item.website);
