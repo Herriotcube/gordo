@@ -107,8 +107,16 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 #suggestions td:nth-child(2) { color: #9b1b30; font-weight: 800; }
 
 .costs { padding: 2.5rem 0 2.5rem; border-top: 1px solid var(--line); }
-.wedding { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); text-align: center; }
+.wedding { padding: 2.5rem 0; border-top: 1px solid var(--line); text-align: center; }
 .wedding .countdown { margin-bottom: 0; }
+.venue { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
+.venue p { margin-top: 1rem; color: var(--mist); }
+.venue .place { color: #fff; font-weight: 700; }
+.venue strong { color: var(--ivory); }
+.venue a { display: block; margin: 2rem auto 0; }
+.venue .schedule, .venue .dress-code { max-width: 28rem; }
+.venue img { display: block; width: 100%; height: auto; }
+.venue a:focus-visible { outline: 3px solid #8fb4ff; outline-offset: 3px; }
 .wedding .countdown p { text-wrap: balance; }
 .costs .pay { margin-top: .75rem; font-weight: 600; }
 .costs dl { display: grid; gap: 1rem; margin: 1.25rem 0 0; }
