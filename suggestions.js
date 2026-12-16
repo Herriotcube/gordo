@@ -76,7 +76,7 @@
     if (!items.length) { box.appendChild(el("p", "", "No suggestions yet. Be the first.")); return; }
     var table = el("table", "table");
     var head = el("thead", "rowgroup"), body = el("tbody", "rowgroup"), top = el("tr", "row");
-    table.appendChild(el("caption", "", items.length === 1 ? "1 suggestion" : items.length + " suggestions"));
+    table.appendChild(el("caption", "", items.length + (items.length === 1 ? " suggestion" : " suggestions") + " so far...!"));
     SHOWN.forEach(function (column) { top.appendChild(el("th", "columnheader", column[1])); });
     head.appendChild(top);
     items.forEach(function (item) {
