@@ -109,6 +109,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 
 .costs { padding: 2.5rem 0 2.5rem; border-top: 1px solid var(--line); }
 .wedding { padding: 2.5rem 0; border-top: 1px solid var(--line); text-align: center; }
+.wedding .sticker { display: block; width: min(72vw, 20rem); height: auto; margin: 0 auto 1.75rem; }
 .wedding .countdown { margin-bottom: 0; }
 .venue { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
 .venue p { margin-top: 1rem; color: var(--mist); }
