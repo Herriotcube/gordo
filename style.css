@@ -32,8 +32,8 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .countdown .unit + .unit { border-left: 1px solid var(--line); }
 .countdown b { display: block; font: 400 clamp(2.6rem, 14vw, 5rem)/1.1 var(--display); -webkit-text-stroke: .035em currentColor; }
 .countdown i { font-style: normal; font-size: clamp(.9375rem, 4vw, 1.125rem); font-weight: 600; color: var(--ivory); }
-.hero .countdown p { margin-top: .75rem; color: var(--ivory); }
-.hero .countdown .now { font: 400 1.75rem/1.2 var(--display); }
+.hero .countdown p, .wedding .countdown p { margin-top: .75rem; color: var(--ivory); }
+.hero .countdown .now, .wedding .countdown .now { font: 400 1.75rem/1.2 var(--display); }
 
 .bring { padding: 1.75rem 1.5rem; background: var(--ivory); color: var(--navy); }
 .bring h2 { font-size: 1.5rem; }
@@ -106,7 +106,10 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 #suggestions td:nth-child(4) { font-weight: 700; }
 #suggestions td:nth-child(2) { color: #9b1b30; font-weight: 800; }
 
-.costs { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
+.costs { padding: 2.5rem 0 2.5rem; border-top: 1px solid var(--line); }
+.wedding { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); text-align: center; }
+.wedding .countdown { margin-bottom: 0; }
+.wedding .countdown p { text-wrap: balance; }
 .costs .pay { margin-top: .75rem; font-weight: 600; }
 .costs dl { display: grid; gap: 1rem; margin: 1.25rem 0 0; }
 .costs dt { font-weight: 700; }
