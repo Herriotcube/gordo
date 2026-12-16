@@ -164,10 +164,19 @@
   });
 
   function firstLoad() {
-    refresh().catch(function () {
+    return refresh().catch(function () {
       if (!box.querySelector("table")) box.textContent = "Suggestions couldn’t be loaded. Refresh the page to try again.";
     });
   }
-  firstLoad();
+
+  // The table arriving pushes the page down, so a link such as /#wedding is lined up again, unless the visitor has moved on.
+  var moved = false;
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) {
+    window.addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+  });
+  firstLoad().then(function () {
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target && !moved) target.scrollIntoView();
+  });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !button.disabled) firstLoad(); });
 })();
