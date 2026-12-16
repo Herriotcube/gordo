@@ -103,7 +103,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 #suggestions a:focus-visible { outline-color: var(--navy); }
 #suggestions td a { font-weight: 600; text-underline-offset: .2em; }
 #suggestions td:first-child { color: var(--navy); font-weight: 800; }
-#suggestions td:nth-child(3) { font-weight: 700; }
+#suggestions td:nth-child(4) { font-weight: 700; }
 #suggestions td:nth-child(2) { color: #9b1b30; font-weight: 800; }
 
 .costs { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
@@ -165,6 +165,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
   #suggestions th { color: #4a5370; font-weight: 600; }
   #suggestions td::before { content: none; }
   #suggestions td:first-child { min-width: 5rem; overflow-wrap: break-word; }
+  #suggestions td:nth-child(3) { min-width: 6.25rem; overflow-wrap: break-word; }
   #suggestions td:last-child { width: 32%; padding-right: 0; }
   #suggestions tr { border-top: 0; }
   #suggestions tbody tr:last-child td { padding-bottom: 0; border-bottom: 0; }

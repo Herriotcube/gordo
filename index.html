@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css?v=5da4fa73">
+<link rel="stylesheet" href="style.css?v=3e4e5c12">
 </head>
 <body>
 <header class="hero">
@@ -159,10 +159,19 @@
         <input id="s-place" name="place" type="text" maxlength="100" autocomplete="off" required>
       </div>
       <div class="field">
+        <label for="s-timing">Timing</label>
+        <select id="s-timing" name="timing" required>
+          <option value="">Choose a time</option>
+          <option>Afternoon</option>
+          <option>Evening</option>
+          <option>Early / Late hours</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="s-address">Address <span>(optional)</span></label>
         <input id="s-address" name="address" type="text" maxlength="250" autocomplete="off">
       </div>
-      <div class="field">
+      <div class="field full">
         <label for="s-website">Website <span>(optional)</span></label>
         <input id="s-website" name="website" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="400" autocomplete="off">
       </div>
@@ -209,6 +218,6 @@
 </main>
 <script src="countdown.js?v=1"></script>
 <script src="ticker.js?v=ba5c22b4"></script>
-<script src="suggestions.js?v=af7fcce3"></script>
+<script src="suggestions.js?v=ea01c553"></script>
 </body>
 </html>

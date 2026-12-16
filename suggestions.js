@@ -3,9 +3,9 @@
   // To remove one, delete its row in the sheet.
   var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdl7uLRPWWXGYAxwdHspcjwd-SCAUFKgzsH6TzjJVCNF3Gd3w/formResponse";
   var SHEET = "https://docs.google.com/spreadsheets/d/1Djg3RPeGPrR8h_rNawmP447xUfQoKGbtgbWADiZskmo/gviz/tq";
-  var ENTRY = { who: 1596652471, place: 1763587559, comments: 1581825333, address: 902330332, website: 26195696 };
-  var COLUMNS = ["time", "who", "place", "comments", "address", "website"]; // order in the sheet
-  var SHOWN = [["who", "Who"], ["place", "Place"], ["address", "Address"], ["website", "Website"], ["comments", "Comments"]];
+  var ENTRY = { who: 1596652471, place: 1763587559, comments: 1581825333, address: 902330332, website: 26195696, timing: 1056362597 };
+  var COLUMNS = ["time", "who", "place", "comments", "address", "website", "timing"]; // order in the sheet
+  var SHOWN = [["who", "Who"], ["place", "Place"], ["timing", "Timing"], ["address", "Address"], ["website", "Website"], ["comments", "Comments"]];
 
   var form = document.getElementById("suggest");
   var status = document.getElementById("suggest-status");
@@ -103,7 +103,7 @@
   }
 
   function same(a, b) {
-    return ["who", "place", "comments", "address", "website"].every(function (key) {
+    return ["who", "place", "timing", "comments", "address", "website"].every(function (key) {
       return clean(a[key]).replace(/\s+/g, " ") === clean(b[key]).replace(/\s+/g, " ");
     });
   }
@@ -122,9 +122,9 @@
     event.preventDefault();
     var sent = {};
     Object.keys(ENTRY).forEach(function (key) { sent[key] = clean(form.elements[key].value); });
-    var missing = ["who", "place", "comments"].filter(function (key) { return !sent[key]; })[0];
+    var missing = ["who", "place", "timing", "comments"].filter(function (key) { return !sent[key]; })[0];
     if (missing) {
-      say({ who: "Choose your name.", place: "Add the name of the place.", comments: "Add a comment." }[missing], true);
+      say({ who: "Choose your name.", place: "Add the name of the place.", timing: "Choose a time.", comments: "Add a comment." }[missing], true);
       return form.elements[missing].focus();
     }
     if (sent.website) {
@@ -144,7 +144,7 @@
       return fetch(FORM, { method: "POST", mode: "no-cors", body: data }).then(function () { return confirm(sent, before, 8); });
     }).then(function (added) {
       if (added) {
-        form.elements.place.value = form.elements.address.value = form.elements.website.value = form.elements.comments.value = "";
+        form.elements.place.value = form.elements.timing.value = form.elements.address.value = form.elements.website.value = form.elements.comments.value = "";
         say("Added. Thanks, " + sent.who.replace(/ \(.*/, "") + ".");
       } else {
         say("We couldn’t confirm that it was added. Refresh the page to check before you try again.", true);
