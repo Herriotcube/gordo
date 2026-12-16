@@ -60,6 +60,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .plan li:first-child::before { top: calc(clamp(4rem, 19vw, 6rem) + 1.2rem); }
 .plan h3 { font-size: 1.5rem; padding-top: .15rem; }
 .plan p, .plan address { margin-top: .5rem; color: var(--mist); font-style: normal; }
+.plan address { color: #fff; font-weight: 700; }
 .plan p strong { color: var(--ivory); }
 .logo { display: block; width: 8.2rem; margin: 1rem 0; }
 .logo img { display: block; width: 100%; height: auto; }
@@ -102,6 +103,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 #suggestions a:focus-visible { outline-color: var(--navy); }
 #suggestions td a { font-weight: 600; text-underline-offset: .2em; }
 #suggestions td:first-child { color: var(--navy); font-weight: 800; }
+#suggestions td:nth-child(3) { font-weight: 700; }
 #suggestions td:nth-child(2) { color: #9b1b30; font-weight: 800; }
 
 .costs { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); }
