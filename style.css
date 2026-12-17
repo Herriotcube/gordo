@@ -134,6 +134,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .venue .booze p { margin: 0; color: #16203a; font-weight: 900; line-height: 1.15; text-wrap: balance; }
 .venue .booze .shout { color: #9b1b30; font-size: clamp(1.8rem, 9.2vw, 4.25rem); letter-spacing: -.02em; }
 .venue .booze .dry { max-width: 24ch; margin: .75rem auto 0; font-size: clamp(1.05rem, 4.6vw, 1.75rem); }
+.venue .booze .shops { color: #9b1b30; }
 .booze ul { display: flex; justify-content: center; gap: clamp(1rem, 6vw, 3.5rem); margin: 1.75rem 0; padding: 0; list-style: none; }
 .booze li { font-size: clamp(.8rem, 3.4vw, 1.125rem); font-weight: 900; }
 .booze svg { display: block; width: clamp(3.75rem, 17vw, 6rem); height: auto; margin: 0 auto .6rem; transform-origin: 50% 100%; animation: tipsy 1.6s ease-in-out infinite alternate; }
