@@ -221,3 +221,6 @@ html { scroll-padding-top: 3.75rem; }
 .nav a[aria-current] { background: var(--ivory); color: var(--navy); }
 .nav a:focus-visible { outline: 3px solid #8fb4ff; outline-offset: 2px; }
 .cheers { display: block; width: min(100%, 40rem); height: auto; margin: 0 auto 4rem; }
+.wear { margin-top: 2rem; }
+.wear h3 { font-size: 1.5rem; }
+.venue .wear p { margin: .4rem auto 0; max-width: 34rem; color: #fff; text-wrap: balance; }
