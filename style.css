@@ -122,10 +122,15 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .venue a:focus-visible { outline: 3px solid #8fb4ff; outline-offset: 3px; }
 .venue.dinner { padding-bottom: 5rem; }
 .dinner .links { justify-content: center; gap: 0 1.75rem; }
-.dinner .byo-sign { max-width: 30rem; margin: 0 auto 1.75rem; }
+.byo-sign { width: 100vw; margin: 0 calc(50% - 50vw) 2.25rem; padding: 2.6rem 1rem; background: repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) top / 100% 18px no-repeat, repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) bottom / 100% 18px no-repeat, #ffd21f; text-align: center; }
+.venue .byo-sign p { margin: 0; color: #9b1b30; font: 900 clamp(2rem, 9.5vw, 5.5rem)/1 "Unbounded", var(--body); letter-spacing: -.02em; text-transform: uppercase; }
+.byo-sign .pics { display: flex; justify-content: center; gap: clamp(1.75rem, 9vw, 6rem); margin-top: 1.25rem; }
+.byo-sign svg { width: clamp(3rem, 14vw, 5.5rem); height: auto; }
+.byo-sign svg:first-child { transform: rotate(-6deg); }
+.byo-sign svg:last-child { transform: rotate(7deg); }
 .dinner .place { text-wrap: balance; }
 .dinner .map { margin-top: .25rem; }
-.booze { margin: 3rem .25rem 0; padding: 2.75rem 1rem; text-align: center; color: #16203a; background: repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) top / 100% 18px no-repeat, repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) bottom / 100% 18px no-repeat, #ffd21f; transform: rotate(-1.5deg); font-family: "Unbounded", var(--body); text-transform: uppercase; }
+.booze { width: 106vw; margin: clamp(3rem, 4vw, 6rem) calc(50% - 53vw) 0; padding: 2.75rem calc(3vw + 1rem); text-align: center; color: #16203a; background: repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) top / 100% 18px no-repeat, repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) bottom / 100% 18px no-repeat, #ffd21f; transform: rotate(-1.5deg); font-family: "Unbounded", var(--body); text-transform: uppercase; }
 .venue .booze p { margin: 0; color: #16203a; font-weight: 900; line-height: 1.15; text-wrap: balance; }
 .venue .booze .shout { color: #9b1b30; font-size: clamp(1.8rem, 9.2vw, 4.25rem); letter-spacing: -.02em; }
 .venue .booze .dry { max-width: 24ch; margin: .75rem auto 0; font-size: clamp(1.05rem, 4.6vw, 1.75rem); }
