@@ -122,8 +122,9 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .venue img { display: block; width: 100%; height: auto; }
 .venue a:focus-visible { outline: 3px solid #8fb4ff; outline-offset: 3px; }
 .venue.dinner { padding-bottom: 5rem; }
-.venue .when { color: var(--ivory); font: 1.75rem/1.2 var(--display); }
-.dinner .links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.dinner .links { justify-content: center; gap: 0 1.75rem; }
+.dinner .place { text-wrap: balance; }
+.dinner .map { margin-top: .25rem; }
 .booze { margin: 3rem .25rem 0; padding: 2.75rem 1rem; text-align: center; color: #16203a; background: repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) top / 100% 18px no-repeat, repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) bottom / 100% 18px no-repeat, #ffd21f; transform: rotate(-1.5deg); font-family: "Unbounded", var(--body); text-transform: uppercase; }
 .venue .booze p { margin: 0; color: #16203a; font-weight: 900; line-height: 1.15; text-wrap: balance; }
 .venue .booze .shout { color: #9b1b30; font-size: clamp(1.8rem, 9.2vw, 4.25rem); letter-spacing: -.02em; }
