@@ -19,6 +19,26 @@
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css?v=02a9bfef">
+<script>
+// If a picture fails to load (weak mobile signal), try again a few times, and again when the phone is back online or the page is reopened.
+(function () {
+  var failed = [];
+  function again(img) {
+    var base = img.dataset.file || (img.dataset.file = img.getAttribute("src"));
+    img.src = base + "?retry=" + Date.now();
+  }
+  addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG") return;
+    var tries = img.dataset.tries = +(img.dataset.tries || 0) + 1;
+    if (tries <= 5) setTimeout(again, 1000 * Math.pow(2, tries - 1), img);
+    else if (failed.indexOf(img) < 0) failed.push(img);
+  }, true);
+  function retryAll() { failed.splice(0).forEach(function (img) { img.dataset.tries = 0; again(img); }); }
+  addEventListener("online", retryAll);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) retryAll(); });
+})();
+</script>
 </head>
 <body>
 <nav class="nav" aria-label="Page sections">
@@ -136,7 +156,7 @@
 
   <section class="after" aria-labelledby="later-title">
     <h2 id="later-title" class="period">This Friday afternoon and evening and maybe Saturday morning in Bangkok</h2>
-    <img src="assets/dancer-kangaroo.svg" width="560" height="546" loading="lazy" alt="A Thai dancer sprinkling something into a cocktail held by a kangaroo in sunglasses">
+    <img src="assets/dancer-kangaroo.svg" width="560" height="546" fetchpriority="low" alt="A Thai dancer sprinkling something into a cocktail held by a kangaroo in sunglasses">
     <h3 class="locals">After that, we’re in the hands of the locals</h3>
     <p>The intent is to drink and hopefully watch Gordon do amazing things.</p>
     <p>We have the minibus until&nbsp;17:30, so it can take us elsewhere as necessary.</p>
@@ -238,7 +258,7 @@
     <a class="map" href="https://nailertgroup.com/venues/the-glass-house/">The Glass House website</a>
     <p><strong>For Grab Car:</strong> Set your destination to “Bhakdi Building” for the drop-off on Wireless Road, then walk through the building to reach The Glass House. Should you not wish to walk, there is also a buggy service available.</p>
     <p><strong>For Private Car:</strong> Enter via Wireless Road. Parking &amp; drop-off is available inside. Should you not wish to walk, there is also a buggy service available.</p>
-    <a class="schedule" href="assets/wedding-schedule.jpg" target="_blank" rel="noopener"><img src="assets/wedding-schedule.jpg" width="1200" height="1691" loading="lazy" alt="Gordon and Louknam’s wedding, 20 December 2026. 08:30 guest arrival, 09:00 vows ceremony, 09:45 breakfast served, 11:30 guests take their seats, 12:00 wedding lunch, 14:00 celebration concludes."></a>
+    <a class="schedule" href="assets/wedding-schedule.jpg" target="_blank" rel="noopener"><img src="assets/wedding-schedule.webp" width="1000" height="1409" fetchpriority="low" alt="Gordon and Louknam’s wedding, 20 December 2026. 08:30 guest arrival, 09:00 vows ceremony, 09:45 breakfast served, 11:30 guests take their seats, 12:00 wedding lunch, 14:00 celebration concludes."></a>
     <!-- WEDDING DRINKS TICKER: change the words between the two rows of bottles -->
     <div class="ticker"><div class="track">
       <span style="background:#ffd21f">
@@ -247,8 +267,8 @@
         <i class="beers"><img src="assets/asahi.webp" width="115" height="440" alt=""><img src="assets/asahi.webp" width="115" height="440" alt=""><img src="assets/asahi.webp" width="115" height="440" alt=""><img src="assets/asahi.webp" width="115" height="440" alt=""><img src="assets/asahi.webp" width="115" height="440" alt=""><img src="assets/asahi.webp" width="115" height="440" alt=""></i>
       </span>
     </div></div>
-    <a class="venue-map" href="assets/wedding-map.jpg" target="_blank" rel="noopener"><img src="assets/wedding-map.jpg" width="1232" height="864" loading="lazy" alt="Map to The Glass House at Nai Lert Park, off Wireless Road, north of BTS Ploenchit. The Grab drop-off is at the Bhakdi Building. The entrance for parking and private cars is just north of it."></a>
-    <a class="dress-code" href="assets/wedding-dress-code.jpg" target="_blank" rel="noopener"><img src="assets/wedding-dress-code.jpg" width="1200" height="1691" loading="lazy" alt="Dress code: semi formal, in warm, natural and romantic tones, shown as green, yellow, red, orange and pink flowers. Please avoid navy and champagne gold, which are reserved for the bridal party and immediate family."></a>
+    <a class="venue-map" href="assets/wedding-map.jpg" target="_blank" rel="noopener"><img src="assets/wedding-map.webp" width="1232" height="864" fetchpriority="low" alt="Map to The Glass House at Nai Lert Park, off Wireless Road, north of BTS Ploenchit. The Grab drop-off is at the Bhakdi Building. The entrance for parking and private cars is just north of it."></a>
+    <a class="dress-code" href="assets/wedding-dress-code.jpg" target="_blank" rel="noopener"><img src="assets/wedding-dress-code.webp" width="1000" height="1409" fetchpriority="low" alt="Dress code: semi formal, in warm, natural and romantic tones, shown as green, yellow, red, orange and pink flowers. Please avoid navy and champagne gold, which are reserved for the bridal party and immediate family."></a>
   </section>
 
   <section class="wedding venue dinner" id="dinner" aria-labelledby="dinner-title">
@@ -283,7 +303,7 @@
       <p class="byo">Bring your own!</p>
     </div>
   </section>
-  <img class="cheers" src="assets/stag-cheers.jpg" width="640" height="640" loading="lazy" alt="Smiling man in stag antlers and a STAG T-shirt, raising a shot glass">
+  <img class="cheers" src="assets/stag-cheers.jpg" width="640" height="640" fetchpriority="low" alt="Smiling man in stag antlers and a STAG T-shirt, raising a shot glass">
 </main>
 <script src="nav.js?v=cdd2b643"></script>
 <script src="countdown.js?v=f1428585"></script>
