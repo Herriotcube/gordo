@@ -224,3 +224,8 @@ html { scroll-padding-top: 3.75rem; }
 .wear { margin-top: 2rem; }
 .wear h3 { font-size: 1.5rem; }
 .venue .wear p { margin: .4rem auto 0; max-width: 34rem; color: #fff; text-wrap: balance; }
+.beers { display: inline-flex; gap: .16em; vertical-align: middle; }
+.venue .beers img { width: auto; height: 2.7em; }
+.venue .ticker { padding: .3em 0; }
+.venue .ticker.moving .track { height: 2.7em; }
+.venue .ticker.moving span { display: flex; align-items: center; gap: .7em; }
