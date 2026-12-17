@@ -25,7 +25,6 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .hero { padding: 3rem 0 2.75rem; text-align: center; }
 .crest { display: block; width: min(68vw, 19rem); height: auto; margin: 0 auto 2.5rem; }
 .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
-.hero .map { margin-top: .75rem; }
 .hero p { margin-top: .75rem; color: var(--mist); text-wrap: balance; }
 
 .countdown { margin: 1.5rem 0 1.75rem; }
@@ -204,3 +203,12 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
   #suggestions td a.short { white-space: nowrap; }
   #suggestions { margin-inline: -8.5rem; }
 }
+
+html { scroll-padding-top: 3.75rem; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; visibility: hidden; transform: translateY(-100%); transition: transform .25s, visibility .25s; display: flex; justify-content: center; gap: .5rem; padding: .5rem; background: var(--navy); border-bottom: 1px solid var(--line); }
+.nav a { display: grid; place-items: center; flex: 0 1 8.5rem; min-height: 2.75rem; padding: 0 .5rem; border: 2px solid var(--ivory); color: var(--ivory); font: 900 clamp(.7rem, 3.2vw, .875rem)/1 "Unbounded", var(--body); text-transform: uppercase; text-decoration: none; }
+.nav.show { visibility: visible; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+.nav a:hover { background: var(--line); }
+.nav a[aria-current] { background: var(--ivory); color: var(--navy); }
+.nav a:focus-visible { outline: 3px solid #8fb4ff; outline-offset: 2px; }

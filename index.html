@@ -18,10 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css?v=2cf119f7">
+<link rel="stylesheet" href="style.css?v=dc572960">
 </head>
 <body>
-<header class="hero">
+<nav class="nav" aria-label="Page sections">
+  <a href="#stag" aria-current="true">Stag</a>
+  <a href="#wedding">Wedding</a>
+  <a href="#dinner">Dinner</a>
+</nav>
+<header class="hero" id="stag">
   <img class="crest" src="assets/gordo-stag.svg" width="260" height="347" alt="Stag’s head above the words Gordo, 18.12.2026">
   <h1>This Friday morning in Bangkok</h1>
   <div class="countdown" role="timer" aria-label="Countdown to 07:00 on Friday, Bangkok time" data-target="2026-12-18T07:00:00+07:00" data-done="The stag do has started!" hidden>
@@ -29,7 +34,6 @@
     <p>until we meet at Sarnies, 07:00 Bangkok time</p>
   </div>
   <p>Sarnies, the gun range, then back to Sukhumvit for lunch.</p>
-  <a class="map" href="#wedding">Jump to the wedding countdown</a>
 </header>
 
 <main>
@@ -262,6 +266,7 @@
     </div>
   </section>
 </main>
+<script src="nav.js?v=cdd2b643"></script>
 <script src="countdown.js?v=f1428585"></script>
 <script src="ticker.js?v=ba5c22b4"></script>
 <script src="suggestions.js?v=4fbbd557"></script>
