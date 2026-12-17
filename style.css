@@ -156,6 +156,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .crew { padding: 3rem 0 2.75rem; }
 .ticker { width: 106vw; margin: clamp(1.25rem, 3.5vw, 4.5rem) calc(50% - 53vw) clamp(1.5rem, 4vw, 5rem); padding: clamp(.8rem, 1.5vw, 1.3rem) 0; overflow: hidden; background: #9b1b30; color: var(--ivory); transform: rotate(-3deg); font: 900 clamp(1.75rem, 4.4vw, 3.75rem)/1 "Unbounded", var(--body); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
 .ticker { transition: background-color .35s; }
+.venue .ticker { margin-top: 3.5rem; margin-bottom: 3.5rem; background: #ffd21f; color: #16203a; }
 .track span { display: block; padding: .6rem 2rem; font-size: 1.4rem; line-height: 1.25; text-align: center; white-space: normal; }
 .ticker.moving .track { position: relative; height: 1em; }
 .ticker.moving span { position: absolute; left: 0; top: 0; padding: 0; background: none !important; font-size: inherit; line-height: 1; white-space: nowrap; transform: translateX(110vw); }
@@ -207,7 +208,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 
 html { scroll-padding-top: 3.75rem; }
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; visibility: hidden; transform: translateY(-100%); transition: transform .25s, visibility .25s; display: flex; justify-content: center; gap: .5rem; padding: .5rem; background: var(--navy); border-bottom: 1px solid var(--line); }
-.nav a { display: grid; place-items: center; flex: 0 1 8.5rem; min-height: 2.75rem; padding: 0 .5rem; border: 2px solid var(--ivory); color: var(--ivory); font: 900 clamp(.7rem, 3.2vw, .875rem)/1 "Unbounded", var(--body); text-transform: uppercase; text-decoration: none; }
+.nav a { display: grid; place-items: center; flex: 1 1 0; min-width: 0; min-height: 2.75rem; padding: 0 .5rem; border: 2px solid var(--ivory); color: var(--ivory); font: 900 clamp(.7rem, 3.2vw, .875rem)/1 "Unbounded", var(--body); text-transform: uppercase; text-decoration: none; }
 .nav.show { visibility: visible; transform: none; }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 .nav a:hover { background: var(--line); }
