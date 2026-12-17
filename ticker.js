@@ -13,8 +13,10 @@
       turn++;
       band.style.backgroundColor = line.style.backgroundColor;
       var start = band.offsetWidth, end = -line.offsetWidth;
+      var from = start, to = end;
+      if (band.dataset.direction === "right") { from = end; to = start; } // left to right
       moving = line.animate(
-        [{ transform: "translateX(" + start + "px)" }, { transform: "translateX(" + end + "px)" }],
+        [{ transform: "translateX(" + from + "px)" }, { transform: "translateX(" + to + "px)" }],
         { duration: (start - end) / SPEED * 1000 }
       );
       moving.onfinish = next;
