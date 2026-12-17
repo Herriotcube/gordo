@@ -156,7 +156,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .crew { padding: 3rem 0 2.75rem; }
 .ticker { width: 106vw; margin: clamp(1.25rem, 3.5vw, 4.5rem) calc(50% - 53vw) clamp(1.5rem, 4vw, 5rem); padding: clamp(.8rem, 1.5vw, 1.3rem) 0; overflow: hidden; background: #9b1b30; color: var(--ivory); transform: rotate(-3deg); font: 900 clamp(1.75rem, 4.4vw, 3.75rem)/1 "Unbounded", var(--body); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
 .ticker { transition: background-color .35s; }
-.venue .ticker { margin-top: 3.5rem; margin-bottom: 3.5rem; background: #ffd21f; color: #16203a; }
+.venue .ticker { margin-top: 3.5rem; margin-bottom: 3.5rem; background: #ffd21f; color: #16203a; transform: rotate(3deg); }
 .track span { display: block; padding: .6rem 2rem; font-size: 1.4rem; line-height: 1.25; text-align: center; white-space: normal; }
 .ticker.moving .track { position: relative; height: 1em; }
 .ticker.moving span { position: absolute; left: 0; top: 0; padding: 0; background: none !important; font-size: inherit; line-height: 1; white-space: nowrap; transform: translateX(110vw); }
