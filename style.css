@@ -122,6 +122,7 @@ a:focus-visible { outline: 3px solid var(--ivory); outline-offset: 4px; }
 .venue a:focus-visible { outline: 3px solid #8fb4ff; outline-offset: 3px; }
 .venue.dinner { padding-bottom: 5rem; }
 .dinner .links { justify-content: center; gap: 0 1.75rem; }
+.dinner .byo-sign { max-width: 30rem; margin: 0 auto 1.75rem; }
 .dinner .place { text-wrap: balance; }
 .dinner .map { margin-top: .25rem; }
 .booze { margin: 3rem .25rem 0; padding: 2.75rem 1rem; text-align: center; color: #16203a; background: repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) top / 100% 18px no-repeat, repeating-linear-gradient(-45deg, #16203a 0 18px, #ffd21f 18px 36px) bottom / 100% 18px no-repeat, #ffd21f; transform: rotate(-1.5deg); font-family: "Unbounded", var(--body); text-transform: uppercase; }
