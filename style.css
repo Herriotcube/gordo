@@ -229,3 +229,6 @@ html { scroll-padding-top: 3.75rem; }
 .venue .ticker { padding: .3em 0; }
 .venue .ticker.moving .track { height: 2.7em; }
 .venue .ticker.moving span { display: flex; align-items: center; gap: .7em; }
+.photo img, .bill img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.photo { display: block; margin-top: 1.25rem; }
+.bill { display: block; width: min(100%, 20rem); margin: 0 auto 2rem; }
