@@ -234,3 +234,5 @@ html { scroll-padding-top: 3.75rem; }
 .bill { display: block; width: min(100%, 20rem); margin: 0 auto 2rem; }
 .lunch-title { margin: 3rem 0 1.25rem; text-align: center; scroll-margin-top: 5rem; }
 .costs table.lunch { max-width: 22rem; margin-left: auto; margin-right: auto; }
+.paid-badge { display: inline-block; margin-left: .5rem; padding: .2em .6em; border-radius: 999px; background: #1fa34a; color: #fff; font: 700 .7rem/1.2 "Unbounded", var(--body); letter-spacing: .06em; text-transform: uppercase; vertical-align: .1em; }
+.paid-badge::before { content: "✓ "; }
