@@ -236,3 +236,8 @@ html { scroll-padding-top: 3.75rem; }
 .costs table.lunch { max-width: 22rem; margin-left: auto; margin-right: auto; }
 .paid-badge { display: inline-block; margin-left: .5rem; padding: .2em .6em; border-radius: 999px; background: #1fa34a; color: #fff; font: 700 .7rem/1.2 "Unbounded", var(--body); letter-spacing: .06em; text-transform: uppercase; vertical-align: .1em; }
 .paid-badge::before { content: "✓ "; }
+.photos-btn { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.5rem; padding: .85rem 1.25rem; border-radius: 14px; max-width: 100%; box-sizing: border-box; background: #ede4d1; color: #16203a; font: 700 .95rem/1.2 "Unbounded", var(--body); text-decoration: none; box-shadow: 0 0 0 3px #16203a, 0 0 0 5px #ede4d1; }
+.photos-btn svg { width: 1.4rem; height: 1.4rem; flex: none; }
+.photos-btn:hover, .photos-btn:focus-visible { background: #fff; }
+@media (max-width: 600px) { .photos-btn { display: flex; width: 100%; justify-content: center; text-align: left; font-size: .85rem; } }
+.photos-btn .nw { white-space: nowrap; }
